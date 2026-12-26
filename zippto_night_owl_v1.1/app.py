@@ -1,11 +1,13 @@
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
-from pathlib import Path
-return pd.read_parquet(Path(__file__).parent / "dashboard.parquet")
+
+st.set_page_config(page_title="Zippto Night Owl", layout="wide")
 
 @st.cache_data
 def load():
-    return pd.read_parquet("dashboard.parquet")
+    return pd.read_parquet(Path(__file__).parent / "dashboard.parquet")
 
 df = load()
 st.title("Zippto Night Owl")
